@@ -90,10 +90,10 @@ func createTables(app core.App) error {
 		save("guest_passes", []index{uniq("person"), uniq("request_id")}, required("person", "request_id", "lane", "nights", "reason"), text("given_by", "given_at")),
 
 		// --- Wi-Fi and meals
-		save("wifi_logins", []index{uniq("ssid, username, password"), uniq("person", "person != '' AND faulty = 0"), plain("position")},
+		save("wifi_logins", []index{uniq("ssid, username, password"), uniq("person", "person != '' AND faulty = 0"), plain("person, position")},
 			text("ssid", "username"), required("password"), numbers("position"), text("person", "assigned_at"), flags("faulty")),
 		save("meals", []index{uniq("key")}, required("key", "label"), typed(true, "starts_at", "ends_at"), text("venue"), numbers("position")),
-		save("mess_codes", []index{uniq("meal, code"), uniq("person, meal", "person != '' AND faulty = 0"), plain("meal, position")},
+		save("mess_codes", []index{uniq("meal, code"), uniq("person, meal", "person != '' AND faulty = 0"), plain("person, meal, position")},
 			required("meal", "code"), numbers("position"), text("person", "assigned_at"), flags("faulty")),
 
 		// --- nights and scanning
