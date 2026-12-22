@@ -1,0 +1,22 @@
+{
+  "wifi": {
+    "tab": "",
+    "ssid_column": "SSID",
+    "username_column": "Username",
+    "password_column": "Password",
+    "same_ssid_for_all": ""
+  },
+  "mess": {
+    "code_column": "Code",
+    "tabs": {
+      "day0-dinner": "Day 0 Dinner",
+      "day1-breakfast": "Day 1 Breakfast",
+      "day1-lunch": "Day 1 Lunch",
+      "day2-breakfast": "Day 2 Breakfast",
+      "day2-lunch": "Day 2 Lunch",
+      "day3-breakfast": "Day 3 Breakfast",
+      "day3-lunch": "Day 3 Lunch",
+      "day4-breakfast": "Day 4 Breakfast"
+    }
+  }
+}

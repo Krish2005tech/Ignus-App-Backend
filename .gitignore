@@ -1,0 +1,11 @@
+# Secrets and real data: never commit these
+.env
+pb_data/
+lists/
+*.xlsx
+*.csv
+
+# Built programs
+server2
+server2.exe
+/dist/
