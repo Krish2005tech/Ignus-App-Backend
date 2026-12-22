@@ -93,6 +93,9 @@ func (s *Server) addRoutes(r *router.Router[*core.RequestEvent]) {
 	}
 	g.GET("/health", public(s.health))
 	s.addSessionRoutes(g, public)
+	g.GET("/me/wifi", s.loggedIn(s.myWifi))
+	g.GET("/me/meals", s.loggedIn(s.myMeals))
+	g.GET("/content", s.loggedIn(s.getContent)).Bind(apis.Gzip())
 }
 
 func (s *Server) health(*core.RequestEvent, *Caller) (any, error) {

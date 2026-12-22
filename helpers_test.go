@@ -112,7 +112,10 @@ func (r *rig) call(method, path, token string, in any) answer {
 	w := httptest.NewRecorder()
 	r.http.ServeHTTP(w, q)
 	a := answer{status: w.Code, raw: w.Body.String()}
-	json.Unmarshal(w.Body.Bytes(), &a.body)
+	if json.Unmarshal(w.Body.Bytes(), &a.body) == nil {
+		sorted, _ := json.Marshal(a.body) // PocketBase writes keys in random order
+		a.raw = string(sorted)
+	}
 	return a
 }
 
