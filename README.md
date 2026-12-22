@@ -1,0 +1,108 @@
+# Ignus 2027: Server 2
+
+The app's own backend. It handles passes at the gate, QR codes, scanning, visitor Wi-Fi logins, mess codes, meal times and the admin screens. Accounts, payments and ID files stay on the website.
+
+Go, with PocketBase v0.43.3 as a library. One program and one SQLite database.
+
+| Document | For |
+|---|---|
+| `how_to_run_on_vm.md` | Putting it on the server, backups, concert-day checklist |
+| `tasks_to_be_done_by_me.md` | What you still have to do, in order |
+| `website_changes_need.md` | What the website team has to build |
+| `../plan_server2.md` | The design and all the rules |
+| `../frontend/API.md` | Every request and reply |
+
+## Run it on your computer
+
+You need Go. It downloads the right version by itself the first time.
+
+1. Copy `.env.example` to `.env`. Run `go run . new-key` and paste the result after `SERVER_KEY=`. Choose an `AUDIT_EXPORT_PASSWORD`. Set `DEV_NOW=2027-01-30 20:00` to pretend it is EDM Night.
+2. Make the mock website's admin an admin here too: `go run . add-admin B22AD0001 "Aditi Admin"`
+3. Start three terminals (PowerShell):
+
+```
+# 1. in frontend: the mock website on 8080. Its own mock Server 2 moves to 8099.
+$env:MOCK_PORTS="8080,8099"; npm run mock
+
+# 2. in backend: this server
+go run . serve --http 127.0.0.1:8090
+
+# 3. in frontend: the app
+npm run dev:mock
+```
+
+Open `http://localhost:5173`, switch the debug overlay to **Live** and log in.
+
+To start again from nothing, stop the server and delete the `pb_data` folder.
+
+## Commands
+
+On the VM, write `./server2` instead of `go run .`
+
+| Command | What it does |
+|---|---|
+| `serve` | Runs the server |
+| `new-key` | Prints a new `SERVER_KEY` |
+| `add-admin <roll number> "<name>"` | Adds the first admin. Add the rest in the app |
+| `import-wifi <file> --dry-run` | Checks a Wi-Fi list. Without `--dry-run` it is imported |
+| `import-mess <file> --dry-run` | Same for the mess sheet with 8 tabs |
+| `stock` | How many logins and codes are left |
+| `replace-wifi <email>` | New login for someone whose login doesn't work |
+| `replace-mess <email> <meal>` | New code for one meal, such as `day1-lunch` |
+| `export-assignments` | Writes who has what to `lists/` (no Wi-Fi passwords) |
+| `after-restore` | Run once after restoring a backup |
+| `superuser create <email> <password>` | Login for the PocketBase dashboard |
+
+These are safe to run while the server is running.
+
+**Column and tab names** of the lists are in `import.json`. Change them there, not in the code.
+
+## Files
+
+| File | What is in it |
+|---|---|
+| `main.go`, `server.go`, `config.go`, `clock.go` | Start, routes, `.env`, India time |
+| `schema.go` | Tables and starting rows |
+| `rules.go` | **Who gets what.** Every pass, lane, night, meal and Wi-Fi rule |
+| `website.go`, `sessions.go`, `people.go` | Website connection, logins, `/me` |
+| `assign.go`, `importer.go`, `content.go` | Wi-Fi and mess lists, meal times, content |
+| `qr.go`, `scan.go`, `offline.go` | QR codes, scanning, offline phones |
+| `admin.go`, `commands.go` | Admin screens, commands above |
+| `deploy/` | Files for the VM |
+
+**Changing tables after real data exists:** add a new migration in `schema.go`. Don't edit the first one, because it only runs once.
+
+## Tests
+
+```
+go vet ./...
+go test ./...
+```
+
+Load test (5,000 people, 30 scanner phones, 50 scans a second), in PowerShell:
+
+```
+$env:LOAD_SECONDS="30"; go test -run TestLoad -v .; Remove-Item Env:LOAD_SECONDS
+```
+
+## Going back to an earlier stage
+
+Every stage is a commit with a tag:
+
+| Tag | Contains |
+|---|---|
+| `stage-1a-login` | Tables, login, pass rules, website connection |
+| `stage-1b-lists` | Wi-Fi and mess lists, meal times, content |
+| `stage-2-scanning` | QR, scanning, offline entries |
+| `stage-3-admin` | Admin, guest passes, audit log |
+| `stage-4-load-test` | Load test and the speed fix it led to |
+| `stage-5-docs` | These documents |
+
+- **Look at one:** `git switch --detach stage-2-scanning`, and `git switch main` to come back.
+- **Continue from one:** `git switch -c fix stage-2-scanning`. `main` stays as it is.
+
+The first four stages can create a slightly different database. When you switch, use a new `pb_data` folder.
+
+## Never commit
+
+`.env`, `pb_data/` and `lists/`. Git already ignores them, and all `.csv` and `.xlsx` files.

@@ -1,0 +1,26 @@
+# /etc/systemd/system/server2.service
+[Unit]
+Description=Ignus 2027 Server 2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=server2
+Group=server2
+WorkingDirectory=/opt/server2
+ExecStart=/opt/server2/server2 serve --http 127.0.0.1:8090 --dir /opt/server2/pb_data
+Restart=always
+RestartSec=2
+# The VM has 1 GB of memory: Go frees memory earlier when it gets near this.
+Environment=GOMEMLIMIT=500MiB
+LimitNOFILE=8192
+# The program may only write to its own folder.
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/server2
+
+[Install]
+WantedBy=multi-user.target

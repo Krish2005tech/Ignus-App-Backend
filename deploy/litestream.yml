@@ -1,0 +1,12 @@
+# /etc/litestream.yml (Litestream 0.5): copies every database change to cloud storage.
+# This example is for Cloudflare R2. The bucket must be private. Fill in the four values.
+dbs:
+  - path: /opt/server2/pb_data/data.db
+    replica:
+      type: s3
+      bucket: YOUR-BUCKET
+      path: server2
+      endpoint: YOUR-ACCOUNT-ID.r2.cloudflarestorage.com
+      region: auto
+      access-key-id: YOUR-ACCESS-KEY-ID
+      secret-access-key: YOUR-SECRET-ACCESS-KEY
