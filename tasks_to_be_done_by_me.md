@@ -2,8 +2,7 @@
 
 ## Now
 - [ ] **Send `website_changes_need.md` to the website team.** This is the biggest risk: without it, nobody can log in to the real app. Agree on **13 January**.
-- [ ] Commit the two small changes in `frontend` (`API.md` and `src/store.live.jsx`).
-- [ ] Put this backend in a **private** repository, so it isn't only on your laptop.
+- [ ] Push the newest backend commits (`git push --follow-tags origin main` and `git push --tags`), and check that the repository is **private**.
 - [ ] Ask for the Wi-Fi list and the mess sheet. Ask them to format every column as **Text** in Excel, or long numbers get damaged. Ask for some spare rows.
 - [ ] Ask the hostel or mess team for the real meal times.
 
