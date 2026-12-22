@@ -415,6 +415,6 @@ func scanList(q *dbx.SelectQuery) ([]json.RawMessage, error) {
 }
 
 func (s *Server) history(_ *core.RequestEvent, me *Caller) (any, error) {
-	list, err := scanList(s.app.DB().Select("details").From("scans").Where(dbx.HashExp{"scanned_by": me.ID}).OrderBy("at DESC").Limit(200))
+	list, err := scanList(s.app.DB().Select("details").From("scans").Where(dbx.HashExp{"scanned_by": me.ID}).OrderBy("at DESC", "rowid DESC").Limit(200))
 	return obj{"scans": list}, err
 }

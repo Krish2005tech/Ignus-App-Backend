@@ -97,11 +97,14 @@ Every stage is a commit with a tag:
 | `stage-3-admin` | Admin, guest passes, audit log |
 | `stage-4-load-test` | Load test and the speed fix it led to |
 | `stage-5-docs` | These documents |
+| `stage-6-test-fix` | A more reliable log test. **Same as `main` today** |
 
 - **Look at one:** `git switch --detach stage-2-scanning`, and `git switch main` to come back.
 - **Continue from one:** `git switch -c fix stage-2-scanning`. `main` stays as it is.
 
-The first four stages can create a slightly different database. When you switch, use a new `pb_data` folder.
+In stages 4 and 5, the test `TestNoSecretsInLogs` can sometimes fail by chance. Run it again. The server itself is fine.
+
+The earlier stages can create a slightly different database. When you switch, use a new `pb_data` folder.
 
 ## Never commit
 

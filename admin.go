@@ -86,7 +86,7 @@ func (s *Server) dashboard(*core.RequestEvent, *Caller) (any, error) {
 		return nil, err
 	}
 	counts := countFilters(everyone)
-	latest, err := scanList(db.Select("details").From("scans").OrderBy("at DESC").Limit(8))
+	latest, err := scanList(db.Select("details").From("scans").OrderBy("at DESC", "rowid DESC").Limit(8))
 	if err != nil {
 		return nil, err
 	}

@@ -42,16 +42,19 @@ func TestNoSecretsInLogs(t *testing.T) {
 	r.exec("DROP TABLE wifi_logins", nil)
 	want(t, "a real server error", p.get("/me/wifi").body, obj{"code": "INTERNAL", "error": "Something went wrong on the server. Try again."})
 
-	time.Sleep(time.Second) // log lines are handed over in the background
-	if err := r.s.app.Logger().Handler().(*logger.BatchHandler).WriteAll(context.WithValue(context.Background(), logger.BlockKey, true)); err != nil {
-		t.Fatal(err)
-	}
+	// Log lines are handed over in the background, and PocketBase also writes them on its own timer.
 	var logs []string
-	if err := r.s.app.AuxDB().NewQuery("SELECT message || ' ' || data FROM _logs").Column(&logs); err != nil {
-		t.Fatal(err)
+	for wait := time.Now().Add(20 * time.Second); len(logs) < 7 && time.Now().Before(wait); time.Sleep(200 * time.Millisecond) {
+		if err := r.s.app.Logger().Handler().(*logger.BatchHandler).WriteAll(context.WithValue(context.Background(), logger.BlockKey, true)); err != nil {
+			t.Fatal(err)
+		}
+		if err := r.s.app.AuxDB().NewQuery("SELECT message || ' ' || data FROM _logs").Column(&logs); err != nil {
+			t.Fatal(err)
+		}
 	}
+	r.s.app.Settings().Logs.MaxDays = 0
 	all := strings.Join(logs, "\n")
-	if len(logs) < 6 || !strings.Contains(all, "/me/wifi") {
+	if len(logs) < 7 || !strings.Contains(all, "/me/wifi") {
 		t.Fatalf("expected failed requests in the log, got %d lines", len(logs))
 	}
 	for _, secret := range []string{"wifi-secret", "wifi-user", key, token, p.access, p.refresh, "website-token-value", "typed-password", "bad-token-value", string(r.s.cfg.ServerKey), "export-password"} {
