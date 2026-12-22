@@ -56,6 +56,9 @@ func (s *Server) reply(e *core.RequestEvent, out any, err error) error {
 	var f *Fail
 	switch {
 	case err == nil:
+		if text, ok := out.(csvText); ok {
+			return e.Blob(http.StatusOK, "text/csv; charset=utf-8", []byte(text))
+		}
 		return e.JSON(http.StatusOK, out)
 	case errors.As(err, &f):
 		return e.JSON(f.Status, obj{"code": f.Code, "error": f.Message})
@@ -98,6 +101,7 @@ func (s *Server) addRoutes(r *router.Router[*core.RequestEvent]) {
 	g.GET("/me/meals", s.loggedIn(s.myMeals))
 	g.GET("/content", s.loggedIn(s.getContent)).Bind(apis.Gzip())
 	s.addScanRoutes(g)
+	s.addAdminRoutes(g)
 }
 
 func (s *Server) health(*core.RequestEvent, *Caller) (any, error) {

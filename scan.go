@@ -346,7 +346,7 @@ func (a *Access) personOut(admittedAt string) obj {
 
 // contains is a search where % and _ are ordinary characters.
 func contains(column, q string) dbx.Expression {
-	param := "like_" + column + fmt.Sprint(len(q))
+	param := "like_" + strings.ReplaceAll(column, ".", "_") + fmt.Sprint(len(q))
 	return dbx.NewExp(column+" LIKE {:"+param+"} ESCAPE '\\'", dbx.Params{param: "%" + strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`).Replace(q) + "%"})
 }
 

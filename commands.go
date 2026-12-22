@@ -67,9 +67,21 @@ func addCommands(pb *pocketbase.PocketBase) {
 	add("export-assignments", "Write who has which Wi-Fi username and mess code to lists/", cobra.NoArgs, func([]string) error {
 		return exportAssignments(pb, "lists")
 	})
+	add("after-restore", "Run once after restoring a backup: every phone downloads all entries again", cobra.NoArgs, func([]string) error {
+		if err := renameDatabase(pb); err != nil {
+			return err
+		}
+		fmt.Println("Done. Scanner phones download the full list of entries at their next update.")
+		return nil
+	})
 	add("add-admin <roll number> <name>", "Add the first admin", cobra.ExactArgs(2), func(a []string) error {
 		return addAdmin(pb, a[0], a[1], time.Now())
 	})
+}
+
+func renameDatabase(app core.App) error {
+	_, err := app.NonconcurrentDB().Update("server_state", dbx.Params{"value": newDatabaseLabel()}, dbx.HashExp{"key": "database_label"}).Execute()
+	return err
 }
 
 func printStock(app core.App, w io.Writer) error {
@@ -157,7 +169,7 @@ func exportAssignments(app core.App, dir string) error {
 			"name", "email", "ignus_id", "phone", "meal", "code", "assigned_at", "faulty"))
 }
 
-var rollPattern = regexp.MustCompile(`^[A-Z0-9]{4,20}$`)
+var rollPattern = regexp.MustCompile(`^[A-Z0-9]{5,12}$`)
 
 func addAdmin(app core.App, roll, name string, now time.Time) error {
 	roll, name = strings.ToUpper(strings.TrimSpace(roll)), strings.TrimSpace(name)
