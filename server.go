@@ -18,6 +18,7 @@ type Server struct {
 
 	web    *Website
 	limits limiter
+	list   listCache
 }
 
 func newServer(app core.App, cfg *Config) *Server {
@@ -96,6 +97,7 @@ func (s *Server) addRoutes(r *router.Router[*core.RequestEvent]) {
 	g.GET("/me/wifi", s.loggedIn(s.myWifi))
 	g.GET("/me/meals", s.loggedIn(s.myMeals))
 	g.GET("/content", s.loggedIn(s.getContent)).Bind(apis.Gzip())
+	s.addScanRoutes(g)
 }
 
 func (s *Server) health(*core.RequestEvent, *Caller) (any, error) {

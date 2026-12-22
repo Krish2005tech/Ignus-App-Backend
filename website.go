@@ -133,7 +133,7 @@ func (w *websitePerson) apply(p *Person) {
 	p.Email = cleanEmail(w.Email)
 	p.Name = strings.TrimSpace(strings.TrimSpace(w.FirstName) + " " + strings.TrimSpace(w.LastName))
 	if p.Name == "" {
-		p.Name = p.Email
+		p.Name = "(no name)" // never the email: names go into the offline list
 	}
 	if w.IgnusID != "" || !strings.HasPrefix(p.IgnusID, "GUEST-") {
 		p.IgnusID = w.IgnusID

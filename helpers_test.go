@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -127,7 +128,7 @@ type user struct {
 }
 
 func outsider(email, pass string, gold bool) websitePerson {
-	p := websitePerson{Email: email, EmailVerified: true, FirstName: "Test", LastName: email, IgnusID: "IG-TES-1", Phone: "9000000001", College: "Example College", HasGovtID: true, HasCollegeID: true}
+	p := websitePerson{Email: email, EmailVerified: true, FirstName: "Test", LastName: strings.ToUpper(strings.Split(email, "@")[0]), IgnusID: "IG-TES-1", Phone: "9000000001", College: "Example College", HasGovtID: true, HasCollegeID: true}
 	if pass != "" {
 		p.Pass = &websitePass{Name: pass, Paid: true, IsGold: gold}
 	}

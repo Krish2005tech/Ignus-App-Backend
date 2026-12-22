@@ -104,7 +104,7 @@ func createTables(app core.App) error {
 		save("entry_changes", []index{uniq("number")}, numbers("number"), required("type", "person", "night"), text("lane_id", "at")),
 		save("scans", []index{uniq("scan_id"), plain("scanned_by, at"), plain("night, result"), plain("sync_status"), plain("at")},
 			required("scan_id"), text("person", "night", "lane", "lane_id", "result", "message", "via", "scanned_by", "scanned_by_name", "at", "first_at", "first_lane_id"),
-			flags("offline"), text("sync_status", "details")),
+			flags("offline"), text("sync_status", "input", "details")),
 		save("readmits", []index{plain("person, night")}, required("person", "night", "reason"), text("by", "at")),
 
 		// --- content, edited in the dashboard
