@@ -6,7 +6,7 @@ For the website team. Everything you need is in this document.
 
 | Name | What it is |
 |---|---|
-| **Website** | The public site, e.g. `https://ignus.org` |
+| **Website** | The public site, e.g. `https://ignus.iitj-gymkhana.in` |
 | **Public API** | Your backend today, `DEPLOYMENT_ROLE=public`, reached through the Vercel proxy |
 | **App API** | **New.** The same backend and database, running as one more service with `DEPLOYMENT_ROLE=app`. The app calls it directly, not through Vercel |
 | **App** | The Android app. Its web origin is `https://localhost` |
@@ -170,7 +170,7 @@ App and website refresh tokens must not work on each other's refresh route.
 The app opens it like this (one line, values URL-encoded):
 
 ```
-https://ignus.org/app-connect/
+https://ignus.iitj-gymkhana.in/app-connect/
   ?redirect_uri=in.ac.iitj.ignus2027%3A%2F%2Fauth
   &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
   &code_challenge_method=S256

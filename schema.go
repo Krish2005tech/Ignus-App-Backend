@@ -185,7 +185,7 @@ func addStartingRows(app core.App) error {
 		{"nights", map[string]any{"key": "EDM", "name": "EDM Night", "subtitle": "Artist TBA", "starts_at": "2027-01-30 19:30", "ends_at": "2027-01-30 22:30", "tiers": all, "position": 1}},
 		{"nights", map[string]any{"key": "PRONITE", "name": "Pronite", "subtitle": "Artist TBA", "starts_at": "2027-01-31 19:30", "ends_at": "2027-01-31 22:30", "tiers": all + ",PRONITE", "position": 2}},
 		{"extra_events", map[string]any{"title": "Opening Ceremony", "category": "Ceremony", "starts_at": "2027-01-28 18:30", "ends_at": "2027-01-28 21:00", "venue": "Venue TBA", "description": "Ignus 2027 opens."}},
-		{"settings", map[string]any{"website_url": "https://ignus.org", "maps_url": "https://iitj-maps.vercel.app", "wifi_guide": strings.Join([]string{
+		{"settings", map[string]any{"website_url": "https://ignus.iitj-gymkhana.in", "maps_url": "https://iitj-maps.vercel.app", "wifi_guide": strings.Join([]string{
 			"Open your phone’s Settings and tap Wi-Fi.",
 			"Turn Wi-Fi on and pick the network name shown above.",
 			"Enter your own username and password using the Copy buttons above, then connect.",

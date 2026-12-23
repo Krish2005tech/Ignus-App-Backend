@@ -3,7 +3,7 @@
     "key": "day0-dinner",
     "label": "Dinner",
     "starts_at": "2027-01-28 19:30",
-    "ends_at": "2027-01-28 22:00",
+    "ends_at": "2027-01-28 22:30",
     "venue": "Central Mess"
   },
   {
@@ -17,7 +17,7 @@
     "key": "day1-lunch",
     "label": "Lunch",
     "starts_at": "2027-01-29 12:30",
-    "ends_at": "2027-01-29 15:00",
+    "ends_at": "2027-01-29 14:30",
     "venue": "Central Mess"
   },
   {
@@ -31,7 +31,7 @@
     "key": "day2-lunch",
     "label": "Lunch",
     "starts_at": "2027-01-30 12:30",
-    "ends_at": "2027-01-30 15:00",
+    "ends_at": "2027-01-30 14:30",
     "venue": "Central Mess"
   },
   {
@@ -45,7 +45,7 @@
     "key": "day3-lunch",
     "label": "Lunch",
     "starts_at": "2027-01-31 12:30",
-    "ends_at": "2027-01-31 15:00",
+    "ends_at": "2027-01-31 14:30",
     "venue": "Central Mess"
   },
   {

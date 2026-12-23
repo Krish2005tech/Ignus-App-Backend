@@ -39,7 +39,7 @@
 - [ ] `VITE_DEBUG` = `false`
 - [ ] `VITE_WEBSITE_API_URL` = the website's `app` address
 - [ ] `VITE_SERVER2_URL` = `https://<your subdomain>/api/v1`
-- [ ] `VITE_WEBSITE_URL` = `https://ignus.org`
+- [ ] `VITE_WEBSITE_URL` = `https://ignus.iitj-gymkhana.in`
 - [ ] Build a signed release APK. Keep the signing key safe: updates need the same one.
 - [ ] Decide what iPhone users get. There is only an Android app.
 
