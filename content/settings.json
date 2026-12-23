@@ -2,6 +2,7 @@
   "website_url": "https://ignus.iitj-gymkhana.in",
   "maps_url": "https://iitj-maps.vercel.app",
   "min_app_version": "",
+  "rulebook_url": "",
   "wifi_guide": [
     "Open your phone’s Settings and tap Wi-Fi.",
     "Turn Wi-Fi on and pick the network name shown above.",

@@ -66,6 +66,7 @@ func TestSyncContent(t *testing.T) {
 	}
 	replace("nights.json", "Artist TBA", "DJ Test")
 	replace("extra_events.json", "Venue TBA", "Main Stage")
+	replace("settings.json", `"rulebook_url": "`, `"rulebook_url": "https://example.com/rules.pdf?`)
 	if err := os.WriteFile(filepath.Join(dir, "rules.json"), []byte("\ufeff[\"Second\", \"First\"]"), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -85,6 +86,8 @@ func TestSyncContent(t *testing.T) {
 		}
 		return obj{}
 	}()
+	want(t, "no rulebook per event", quiz["rulebook_url"], nil)
+	want(t, "one rulebook link", strings.HasPrefix(c["links"].(obj)["rulebook"].(string), "https://example.com/rules.pdf?"), true)
 	want(t, "event time", quiz["starts_at"], "2027-01-29T17:30:00+05:30")
 	for _, x := range c["extra_events"].([]any) {
 		want(t, "extra events stay separate", r.count("SELECT count(*) FROM events WHERE title = '"+x.(obj)["title"].(string)+"'"), 0)

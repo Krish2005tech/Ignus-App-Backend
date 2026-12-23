@@ -16,6 +16,7 @@ import (
 func init() {
 	m.Register(createTables, nil, "1766400000_create_tables.go")
 	m.Register(createEvents, nil, "1766500000_create_events.go")
+	m.Register(oneRulebook, nil, "1766600000_one_rulebook.go")
 }
 
 func text(names ...string) (out []core.Field) {
@@ -142,6 +143,24 @@ func createEvents(app core.App) error {
 	}
 	c.AddIndex("idx_events_1", true, "key", "")
 	return app.Save(c)
+}
+
+// There is one rulebook for the whole fest, so its link is a setting and not part of each event.
+func oneRulebook(app core.App) error {
+	events, err := app.FindCollectionByNameOrId("events")
+	if err != nil {
+		return err
+	}
+	events.Fields.RemoveByName("rulebook_url")
+	if err := app.Save(events); err != nil {
+		return err
+	}
+	settings, err := app.FindCollectionByNameOrId("settings")
+	if err != nil {
+		return err
+	}
+	settings.Fields.Add(text("rulebook_url")...)
+	return app.Save(settings)
 }
 
 func addStartingRows(app core.App) error {

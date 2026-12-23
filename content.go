@@ -25,7 +25,7 @@ func buildContent(app core.App) (obj, error) {
 			return obj{"id": r.GetString("key"), "label": r.GetString("label"), "starts_at": istToISO(r.GetString("starts_at")), "ends_at": istToISO(r.GetString("ends_at")), "venue": r.GetString("venue")}
 		}},
 		{"events", "events", "starts_at,position", func(r *core.Record) any {
-			return obj{"id": r.GetString("key"), "title": r.GetString("title"), "category": r.GetString("category"), "starts_at": orNull(istToISO(r.GetString("starts_at"))), "ends_at": orNull(istToISO(r.GetString("ends_at"))), "venue": r.GetString("venue"), "team_size": r.GetString("team_size"), "description": r.GetString("description"), "rulebook_url": r.GetString("rulebook_url")}
+			return obj{"id": r.GetString("key"), "title": r.GetString("title"), "category": r.GetString("category"), "starts_at": orNull(istToISO(r.GetString("starts_at"))), "ends_at": orNull(istToISO(r.GetString("ends_at"))), "venue": r.GetString("venue"), "team_size": r.GetString("team_size"), "description": r.GetString("description")}
 		}},
 		{"extra_events", "extra_events", "starts_at,position", func(r *core.Record) any {
 			return obj{"id": r.Id, "title": r.GetString("title"), "category": r.GetString("category"), "starts_at": istToISO(r.GetString("starts_at")), "ends_at": istToISO(r.GetString("ends_at")), "venue": r.GetString("venue"), "description": r.GetString("description")}
@@ -59,10 +59,10 @@ func buildContent(app core.App) (obj, error) {
 	if err != nil {
 		return nil, err
 	}
-	guide, links, minimum := []string{}, obj{"website": "", "maps": ""}, ""
+	guide, links, minimum := []string{}, obj{"website": "", "maps": "", "rulebook": ""}, ""
 	if len(settings) > 0 {
 		r := settings[0]
-		links = obj{"website": r.GetString("website_url"), "maps": r.GetString("maps_url")}
+		links = obj{"website": r.GetString("website_url"), "maps": r.GetString("maps_url"), "rulebook": r.GetString("rulebook_url")}
 		minimum = r.GetString("min_app_version")
 		for _, line := range strings.Split(r.GetString("wifi_guide"), "\n") {
 			if line = strings.TrimSpace(line); line != "" {
