@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Dummy Name 1",
+    "role": "Help Desk",
+    "phone": "0000000001"
+  },
+  {
+    "name": "Dummy Name 2",
+    "role": "Accommodation",
+    "phone": "0000000002"
+  },
+  {
+    "name": "Dummy Name 3",
+    "role": "Medical Emergency",
+    "phone": "0000000003"
+  }
+]

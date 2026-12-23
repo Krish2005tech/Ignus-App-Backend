@@ -46,6 +46,7 @@ On the VM, write `./server2` instead of `go run .`
 | `add-admin <roll number> "<name>"` | Adds the first admin. Add the rest in the app |
 | `import-wifi <file> --dry-run` | Checks a Wi-Fi list. Without `--dry-run` it is imported |
 | `import-mess <file> --dry-run` | Same for the mess sheet with 8 tabs |
+| `sync-content --dry-run` | Shows what the files in `content/` would change. Without `--dry-run` it is saved |
 | `stock` | How many logins and codes are left |
 | `replace-wifi <email>` | New login for someone whose login doesn't work |
 | `replace-mess <email> <meal>` | New code for one meal, such as `day1-lunch` |
@@ -57,6 +58,17 @@ These are safe to run while the server is running.
 
 **Column and tab names** of the lists are in `import.json`. Change them there, not in the code.
 
+## Content files
+
+Edit the files in `content/`, then run `sync-content`. The tables become **equal** to the files: a row that is only in the dashboard is removed, and dashboard edits to these tables are overwritten. The output shows every old value.
+
+- The order in a file is the order in the app. Times are India time, like `2027-01-29 08:00`.
+- Keep every field. Use `""` for an empty one.
+- `meals` and `nights`: don't change `key`, add or remove rows. Codes and entries belong to those keys.
+- `tiers` in `nights.json` decides which passes may enter that night.
+- Opening a night and the VIP single-entry switch stay in the app.
+- One mistake in any file means nothing is changed.
+
 ## Files
 
 | File | What is in it |
@@ -66,6 +78,7 @@ These are safe to run while the server is running.
 | `rules.go` | **Who gets what.** Every pass, lane, night, meal and Wi-Fi rule |
 | `website.go`, `sessions.go`, `people.go` | Website connection, logins, `/me` |
 | `assign.go`, `importer.go`, `content.go` | Wi-Fi and mess lists, meal times, content |
+| `sync.go`, `content/*.json` | Rules, gate timings, contacts, FAQs, meals, nights, extra events and settings as files |
 | `qr.go`, `scan.go`, `offline.go` | QR codes, scanning, offline phones |
 | `admin.go`, `commands.go` | Admin screens, commands above |
 | `deploy/` | Files for the VM |

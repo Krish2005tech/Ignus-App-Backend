@@ -1,0 +1,58 @@
+[
+  {
+    "key": "day0-dinner",
+    "label": "Dinner",
+    "starts_at": "2027-01-28 19:30",
+    "ends_at": "2027-01-28 22:00",
+    "venue": "Central Mess"
+  },
+  {
+    "key": "day1-breakfast",
+    "label": "Breakfast",
+    "starts_at": "2027-01-29 08:00",
+    "ends_at": "2027-01-29 10:00",
+    "venue": "Central Mess"
+  },
+  {
+    "key": "day1-lunch",
+    "label": "Lunch",
+    "starts_at": "2027-01-29 12:30",
+    "ends_at": "2027-01-29 15:00",
+    "venue": "Central Mess"
+  },
+  {
+    "key": "day2-breakfast",
+    "label": "Breakfast",
+    "starts_at": "2027-01-30 08:00",
+    "ends_at": "2027-01-30 10:00",
+    "venue": "Central Mess"
+  },
+  {
+    "key": "day2-lunch",
+    "label": "Lunch",
+    "starts_at": "2027-01-30 12:30",
+    "ends_at": "2027-01-30 15:00",
+    "venue": "Central Mess"
+  },
+  {
+    "key": "day3-breakfast",
+    "label": "Breakfast",
+    "starts_at": "2027-01-31 08:00",
+    "ends_at": "2027-01-31 10:00",
+    "venue": "Central Mess"
+  },
+  {
+    "key": "day3-lunch",
+    "label": "Lunch",
+    "starts_at": "2027-01-31 12:30",
+    "ends_at": "2027-01-31 15:00",
+    "venue": "Central Mess"
+  },
+  {
+    "key": "day4-breakfast",
+    "label": "Breakfast",
+    "starts_at": "2027-02-01 08:00",
+    "ends_at": "2027-02-01 10:00",
+    "venue": "Central Mess"
+  }
+]

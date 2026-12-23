@@ -1,0 +1,29 @@
+[
+  {
+    "key": "EDM",
+    "name": "EDM Night",
+    "subtitle": "Artist TBA",
+    "starts_at": "2027-01-30 19:30",
+    "ends_at": "2027-01-30 22:30",
+    "tiers": [
+      "IMPERIAL",
+      "EXECUTIVE",
+      "ROYAL",
+      "INSTITUTE"
+    ]
+  },
+  {
+    "key": "PRONITE",
+    "name": "Pronite",
+    "subtitle": "Artist TBA",
+    "starts_at": "2027-01-31 19:30",
+    "ends_at": "2027-01-31 22:30",
+    "tiers": [
+      "IMPERIAL",
+      "EXECUTIVE",
+      "ROYAL",
+      "INSTITUTE",
+      "PRONITE"
+    ]
+  }
+]

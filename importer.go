@@ -54,7 +54,8 @@ func tidy(s string) string { return strings.ToLower(strings.Join(strings.Fields(
 type problems []string
 
 func (p *problems) add(format string, a ...any) { *p = append(*p, fmt.Sprintf(format, a...)) }
-func (p problems) err() error {
+func (p problems) err() error                   { return p.errAs("nothing was imported") }
+func (p problems) errAs(result string) error {
 	if len(p) == 0 {
 		return nil
 	}
@@ -62,7 +63,7 @@ func (p problems) err() error {
 	if len(shown) > 20 {
 		shown = append(append(problems{}, p[:20]...), fmt.Sprintf("… and %d more", len(p)-20))
 	}
-	return errors.New("nothing was imported. Problems:\n  - " + strings.Join(shown, "\n  - "))
+	return errors.New(result + ". Problems:\n  - " + strings.Join(shown, "\n  - "))
 }
 
 type cell struct {

@@ -1,0 +1,17 @@
+[
+  {
+    "category": "Passes",
+    "question": "DUMMY: Where do I find my QR?",
+    "answer": "DUMMY: Open the app and tap Pass."
+  },
+  {
+    "category": "Stay",
+    "question": "DUMMY: Where do I check in?",
+    "answer": "DUMMY: At the Help Desk near the main gate."
+  },
+  {
+    "category": "Food",
+    "question": "DUMMY: Which passes include meals?",
+    "answer": "DUMMY: Imperial and Executive passes."
+  }
+]

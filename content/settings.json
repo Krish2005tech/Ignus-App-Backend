@@ -1,0 +1,11 @@
+{
+  "website_url": "https://ignus.iij-gymkhana.in",
+  "maps_url": "https://iitj-maps.vercel.app",
+  "min_app_version": "",
+  "wifi_guide": [
+    "Open your phone’s Settings and tap Wi-Fi.",
+    "Turn Wi-Fi on and pick the network name shown above.",
+    "Enter your own username and password using the Copy buttons above, then connect.",
+    "If a login page opens, use the same details there. If nothing loads, ask at the Help Desk."
+  ]
+}

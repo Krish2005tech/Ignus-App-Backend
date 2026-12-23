@@ -55,6 +55,12 @@ func addCommands(pb *pocketbase.PocketBase) {
 	})
 	c.Flags().BoolVar(&dryMess, "dry-run", false, "only check the file")
 
+	var drySync bool
+	c = add("sync-content", "Make rules, meals, contacts and other content equal to the files in content/", cobra.NoArgs, func([]string) error {
+		return syncContent(pb, "content", drySync, time.Now(), os.Stdout)
+	})
+	c.Flags().BoolVar(&drySync, "dry-run", false, "only check the files and show what would change")
+
 	add("stock", "Show how many Wi-Fi logins and mess codes are left", cobra.NoArgs, func([]string) error {
 		return printStock(pb, os.Stdout)
 	})
