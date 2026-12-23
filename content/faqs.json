@@ -1,17 +1,42 @@
 [
   {
-    "category": "Passes",
-    "question": "DUMMY: Where do I find my QR?",
-    "answer": "DUMMY: Open the app and tap Pass."
+    "category": "Pass",
+    "question": "Why do I need to upload two IDs?",
+    "answer": "Your Government ID and College ID verify that the pass belongs to you. The app unlocks once both are uploaded. IIT Jodhpur students don’t need to upload IDs."
   },
   {
-    "category": "Stay",
-    "question": "DUMMY: Where do I check in?",
-    "answer": "DUMMY: At the Help Desk near the main gate."
+    "category": "Pass",
+    "question": "My QR is not scanning at the gate.",
+    "answer": "Increase screen brightness and hold the phone steady 20–30 cm from the scanner. Volunteers can also look you up by Ignus ID or phone."
   },
   {
-    "category": "Food",
-    "question": "DUMMY: Which passes include meals?",
-    "answer": "DUMMY: Imperial and Executive passes."
+    "category": "Pass",
+    "question": "Which lane do I use at EDM Night and Pronite?",
+    "answer": "Your Home screen shows your lane: Gold passes use the Gold lane, Silver passes the Silver lane. The Help Desk can check in anyone."
+  },
+  {
+    "category": "Pass",
+    "question": "My pass shows “Pending”.",
+    "answer": "We could not find a paid pass on your account. Buy one on the website, or contact the Hospitality convener from Contacts."
+  },
+  {
+    "category": "Meals",
+    "question": "Which passes include meals?",
+    "answer": "Imperial and Executive passes (Gold and Silver) include meals. Royal, Pronite and Guest passes do not."
+  },
+  {
+    "category": "Meals",
+    "question": "Can I share my meal QR?",
+    "answer": "No. Each meal QR is valid for one plate for the pass holder only."
+  },
+  {
+    "category": "Venues",
+    "question": "Where is the Main Stage?",
+    "answer": "The Main Stage is at the Open Air Theatre (OAT). Signboards will guide you from the Main Gate. (dummy)"
+  },
+  {
+    "category": "Venues",
+    "question": "Is there a cloak room?",
+    "answer": "Yes, near the Help Desk at the EDM Night / Pronite entrance. (dummy)"
   }
 ]
