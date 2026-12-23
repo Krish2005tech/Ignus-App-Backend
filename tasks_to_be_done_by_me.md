@@ -20,6 +20,7 @@
 - [ ] `meals`: real times and places. The current times are only guesses.
 - [ ] `nights`: artist names and real times.
 - [ ] `contacts`, `faqs`, `rules`, `gate_timings`: all empty.
+- [ ] `events`: the schedule is dummy data. Put in the real times, venues and rulebook links.
 - [ ] `extra_events`: the Opening Ceremony has a placeholder time and venue.
 - [ ] `settings`: check the links and the Wi-Fi steps.
 

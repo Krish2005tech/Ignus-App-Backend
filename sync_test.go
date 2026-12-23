@@ -76,6 +76,19 @@ func TestSyncContent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	want(t, "events from the file", len(c["events"].([]any)) > 0, true)
+	quiz := func() obj {
+		for _, x := range c["events"].([]any) {
+			if e := x.(obj); e["id"] == "general-quiz" {
+				return e
+			}
+		}
+		return obj{}
+	}()
+	want(t, "event time", quiz["starts_at"], "2027-01-29T17:30:00+05:30")
+	for _, x := range c["extra_events"].([]any) {
+		want(t, "extra events stay separate", r.count("SELECT count(*) FROM events WHERE title = '"+x.(obj)["title"].(string)+"'"), 0)
+	}
 	want(t, "rules in file order", c["rules"], []string{"Second", "First"})
 	want(t, "the night", r.count("SELECT count(*) FROM nights WHERE key = 'EDM' AND subtitle = 'DJ Test' AND is_open = 1 AND vip_single_entry = 1"), 1)
 	want(t, "the event keeps its id", r.count("SELECT count(*) FROM extra_events WHERE venue = 'Main Stage' AND id = '"+event.Id+"'"), 1)
@@ -83,6 +96,7 @@ func TestSyncContent(t *testing.T) {
 	// One mistake anywhere: nothing is changed at all.
 	good := version()
 	for _, x := range []struct{ file, old, new, message string }{
+		{"events.json", "2027-01-29 17:30", "2027-01-29 23:30", "ends_at must be after starts_at"},
 		{"meals.json", "day1-lunch", "day9-lunch", `"day9-lunch" is not one of the existing keys`},
 		{"meals.json", "2027-01-29 12:30", "2027-01-29 16:30", "ends_at must be after starts_at"},
 		{"meals.json", "2027-01-29 12:30", "12:30", "starts_at"},

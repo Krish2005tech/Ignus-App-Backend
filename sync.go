@@ -31,6 +31,7 @@ var contentTables = []contentTable{
 	{"gate_timings", "gate", []string{"gate", "timing"}, false},
 	{"contacts", "name", []string{"name", "role", "phone"}, false},
 	{"faqs", "question", []string{"category", "question", "answer"}, false},
+	{"events", "key", []string{"key", "title", "category", "starts_at", "ends_at", "venue", "team_size", "description", "rulebook_url"}, false},
 	{"extra_events", "title", []string{"title", "category", "starts_at", "ends_at", "venue", "description"}, false},
 	{"meals", "key", []string{"key", "label", "starts_at", "ends_at", "venue"}, true},
 	{"nights", "key", []string{"key", "name", "subtitle", "starts_at", "ends_at", "tiers"}, true},

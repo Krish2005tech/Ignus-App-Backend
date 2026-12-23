@@ -15,6 +15,7 @@ import (
 // real data exists.
 func init() {
 	m.Register(createTables, nil, "1766400000_create_tables.go")
+	m.Register(createEvents, nil, "1766500000_create_events.go")
 }
 
 func text(names ...string) (out []core.Field) {
@@ -131,6 +132,18 @@ func createTables(app core.App) error {
 	return addStartingRows(app)
 }
 
+// The competition schedule. It starts empty: sync-content fills it from content/events.json.
+// Ceremonies and concert nights stay in extra_events.
+func createEvents(app core.App) error {
+	c := core.NewBaseCollection("events")
+	for _, g := range [][]core.Field{required("key", "title"), text("category"), typed(false, "starts_at", "ends_at"),
+		text("venue", "team_size", "description", "rulebook_url"), numbers("position")} {
+		c.Fields.Add(g...)
+	}
+	c.AddIndex("idx_events_1", true, "key", "")
+	return app.Save(c)
+}
+
 func addStartingRows(app core.App) error {
 	add := func(table string, values map[string]any) error {
 		c, err := app.FindCollectionByNameOrId(table)
@@ -189,7 +202,7 @@ func newDatabaseLabel() string { return security.RandomString(10) }
 
 // checkTypedTimes refuses impossible dates, and an end that isn't after the start.
 func checkTypedTimes(app core.App) {
-	app.OnRecordValidate("meals", "nights", "extra_events", "event_notices").BindFunc(func(e *core.RecordEvent) error {
+	app.OnRecordValidate("meals", "nights", "events", "extra_events", "event_notices").BindFunc(func(e *core.RecordEvent) error {
 		from, to := e.Record.GetString("starts_at"), e.Record.GetString("ends_at")
 		if from != "" || to != "" {
 			a, errA := parseIST(from)

@@ -118,7 +118,7 @@ sudo -u server2 ./server2 superuser create you@example.com 'A-LONG-PASSWORD'
 ssh -L 8090:localhost:8090 USER@VM
 ```
 
-Edit only `meals`, `nights` (names and times), `contacts`, `faqs`, `rules`, `gate_timings`, `extra_events`, `event_notices` and `settings` there. **For people, team, guest passes, entries and opening a night, use the app:** changes in the dashboard skip the rules and the audit log.
+Edit only `meals`, `nights` (names and times), `contacts`, `faqs`, `rules`, `gate_timings`, `events`, `extra_events`, `event_notices` and `settings` there. **For people, team, guest passes, entries and opening a night, use the app:** changes in the dashboard skip the rules and the audit log.
 
 Times are typed in India time, like `2027-01-29 08:00`.
 

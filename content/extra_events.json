@@ -14,5 +14,29 @@
     "ends_at": "2027-01-29 18:00",
     "venue": "Venue TBA",
     "description": "DUMMY: replace or delete this event."
+  },
+  {
+    "title": "EDM Night",
+    "category": "Pronite",
+    "starts_at": "2027-01-30 19:30",
+    "ends_at": "2027-01-30 22:30",
+    "venue": "Venue TBA",
+    "description": "Artist TBA."
+  },
+  {
+    "title": "Pronite",
+    "category": "Pronite",
+    "starts_at": "2027-01-31 19:30",
+    "ends_at": "2027-01-31 22:30",
+    "venue": "Venue TBA",
+    "description": "Artist TBA."
+  },
+  {
+    "title": "Closing Ceremony",
+    "category": "Ceremony",
+    "starts_at": "2027-01-31 22:30",
+    "ends_at": "2027-01-31 23:00",
+    "venue": "Venue TBA",
+    "description": "Ignus 2027 closes."
   }
 ]

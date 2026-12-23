@@ -24,6 +24,9 @@ func buildContent(app core.App) (obj, error) {
 		{"meals", "meals", "position,starts_at", func(r *core.Record) any {
 			return obj{"id": r.GetString("key"), "label": r.GetString("label"), "starts_at": istToISO(r.GetString("starts_at")), "ends_at": istToISO(r.GetString("ends_at")), "venue": r.GetString("venue")}
 		}},
+		{"events", "events", "starts_at,position", func(r *core.Record) any {
+			return obj{"id": r.GetString("key"), "title": r.GetString("title"), "category": r.GetString("category"), "starts_at": orNull(istToISO(r.GetString("starts_at"))), "ends_at": orNull(istToISO(r.GetString("ends_at"))), "venue": r.GetString("venue"), "team_size": r.GetString("team_size"), "description": r.GetString("description"), "rulebook_url": r.GetString("rulebook_url")}
+		}},
 		{"extra_events", "extra_events", "starts_at,position", func(r *core.Record) any {
 			return obj{"id": r.Id, "title": r.GetString("title"), "category": r.GetString("category"), "starts_at": istToISO(r.GetString("starts_at")), "ends_at": istToISO(r.GetString("ends_at")), "venue": r.GetString("venue"), "description": r.GetString("description")}
 		}},

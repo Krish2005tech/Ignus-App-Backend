@@ -64,6 +64,10 @@ Edit the files in `content/`, then run `sync-content`. The tables become **equal
 
 - The order in a file is the order in the app. Times are India time, like `2027-01-29 08:00`.
 - Keep every field. Use `""` for an empty one.
+- `events.json` is the competition schedule. `extra_events.json` is for ceremonies and concert nights, which have no rulebook. Keep each event in only one of them.
+- An event without a time (`""` for both) shows as "TBA", and without a `rulebook_url` it has no Rulebook button.
+- `events`: don't change a `key` once it is used. A "moved" or "cancelled" notice (`event_notices`, in the dashboard) needs that key as its `event_id`.
+- `events`: use the same `title` as the website's event name, or "You're registered" won't show.
 - `meals` and `nights`: don't change `key`, add or remove rows. Codes and entries belong to those keys.
 - `tiers` in `nights.json` decides which passes may enter that night.
 - Opening a night and the VIP single-entry switch stay in the app.
@@ -78,7 +82,7 @@ Edit the files in `content/`, then run `sync-content`. The tables become **equal
 | `rules.go` | **Who gets what.** Every pass, lane, night, meal and Wi-Fi rule |
 | `website.go`, `sessions.go`, `people.go` | Website connection, logins, `/me` |
 | `assign.go`, `importer.go`, `content.go` | Wi-Fi and mess lists, meal times, content |
-| `sync.go`, `content/*.json` | Rules, gate timings, contacts, FAQs, meals, nights, extra events and settings as files |
+| `sync.go`, `content/*.json` | Rules, gate timings, contacts, FAQs, meals, nights, events, extra events and settings as files |
 | `qr.go`, `scan.go`, `offline.go` | QR codes, scanning, offline phones |
 | `admin.go`, `commands.go` | Admin screens, commands above |
 | `deploy/` | Files for the VM |
