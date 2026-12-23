@@ -99,7 +99,8 @@ func (s *Server) addRoutes(r *router.Router[*core.RequestEvent]) {
 	s.addSessionRoutes(g, public)
 	g.GET("/me/wifi", s.loggedIn(s.myWifi))
 	g.GET("/me/meals", s.loggedIn(s.myMeals))
-	g.GET("/content", s.loggedIn(s.getContent)).Bind(apis.Gzip())
+	// Public: never put anything personal or secret in /content.
+	g.GET("/content", public(s.getContent)).Bind(apis.Gzip())
 	s.addScanRoutes(g)
 	s.addAdminRoutes(g)
 }

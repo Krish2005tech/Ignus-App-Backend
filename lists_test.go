@@ -256,6 +256,11 @@ func TestContent(t *testing.T) {
 	r := newRig(t)
 	u := r.login(outsider("a@example.com", "", false))
 	c := u.get("/content").body
+	want(t, "content needs no login", r.call("GET", "/content", "", nil).body, c)
+	want(t, "an old login doesn't matter", r.call("GET", "/content", "expired", nil).status, 200)
+	for _, path := range []string{"/me", "/me/wifi", "/me/meals", "/me/qr-secret", "/scan/state", "/scan/offline-list", "/admin/people"} {
+		want(t, path+" needs a login", r.call("GET", path, "", nil).status, 401)
+	}
 	meals := c["meals"].([]any)
 	want(t, "8 meals", len(meals), 8)
 	want(t, "first meal", meals[0], obj{"id": "day0-dinner", "label": "Dinner", "starts_at": "2027-01-28T19:30:00+05:30", "ends_at": "2027-01-28T22:00:00+05:30", "venue": "Central Mess"})
